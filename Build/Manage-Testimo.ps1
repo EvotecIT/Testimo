@@ -38,7 +38,7 @@ Build-Module -ModuleName 'Testimo' -RunMode $RunMode -SkipInstall:$SkipInstall -
     }
     New-ConfigurationManifest @Manifest
 
-    New-ConfigurationModule -Type ApprovedModule -Name 'PSSharedGoods' -Version 'Latest' -Guid 'ee272aa8-baaa-4edf-9f45-b6d6f7d844fe' -VersionSource PSGallery
+    New-ConfigurationModule -Type RequiredModule -Name 'PSSharedGoods' -MinimumVersion '0.0.313' -Guid 'ee272aa8-baaa-4edf-9f45-b6d6f7d844fe' -VersionSource PSGallery
     New-ConfigurationModule -Type RequiredModule -Name 'PSEventViewer' -MinimumVersion '4.0.0' -Guid '5df72a79-cdf6-4add-b38d-bcacf26fb7bc'
     New-ConfigurationModule -Type RequiredModule -Name 'PSWriteHTML' -MinimumVersion '1.28.0' -Guid 'a7bdf640-f5cb-4acf-9de0-365b322d245c'
     New-ConfigurationModule -Type RequiredModule -Name 'GPOZaurr' -MinimumVersion '1.1.13' -Guid 'f7d4c9e4-0298-4f51-ad77-e8e3febebbde' -VersionSource PSGallery
@@ -46,6 +46,27 @@ Build-Module -ModuleName 'Testimo' -RunMode $RunMode -SkipInstall:$SkipInstall -
     New-ConfigurationModule -Type RequiredModule -Name 'ADEssentials' -MinimumVersion '1.0.7' -Guid '9fc9fd61-7f11-4f4b-a527-084086f1905f' -VersionSource PSGallery
     New-ConfigurationModule -Type ApprovedModule -Name 'Connectimo', 'PSUnifi', 'PSWebToolbox', 'PSMyPassword'
     #New-ConfigurationModule -Type ExternalModule -Name 'ActiveDirectory', 'GroupPolicy', 'ServerManager'
+    # These inputs come from runtime configuration or caller-provided modules.
+    New-ConfigurationModuleSkip -ExternalCommandCallback @(
+        'Import-PrivateModule:Import-Module $Name'
+        'Import-PrivateModule:Get-Module $Name'
+        'Import-PrivateModule:Import-Module $Module'
+        'Add-TestimoSources:Content.Create'
+        'Add-TestimoSources:Script.Invoke'
+        'Invoke-Testimo:BaselineTests'
+        'Start-Testing:Execute'
+        'Start-Testing:& $CurrentSource[''Data'']'
+        'Test-StepOne:OverwriteName'
+        'Test-StepTwo:& $ExpectedValue[$i].Create'
+        'Test-StepTwo:DateConversion'
+        'Test-StepTwo:ScriptBlock'
+        'Start-TestimoReportSection:& $Information.DataDescription'
+        'Start-TestimoReportSection:& $Information.DataInformation'
+        'Start-TestimoReportSection:& $Information.DataHighlights'
+        'Start-TestimoReportSection:& $Information.Solution'
+        'Start-TestimoReportSection:& $TestResults[''Configuration''][''ResultConditions'']'
+    )
+
     New-ConfigurationModuleSkip -IgnoreFunctionName @(
         'ConvertTo-DSCObject'
         'Compare-TwoArrays'

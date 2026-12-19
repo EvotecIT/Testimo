@@ -87,14 +87,10 @@ function Start-TestimoReportSection {
                             New-ChartPie -Name $Key -Value $ChartData[$Key].Count -Color $ChartData[$Key].Color
                         }
                     } -Height 250
-                    New-HTMLText -Text @(
-                        "Below command was used to generate and asses current data that is visible in this report. "
-                        "In case there are more information required feel free to confirm problems found yourself. "
-                    ) -FontSize 10pt
-                    if ($SourceCode) {
-                        New-HTMLCodeBlock -Code $SourceCode -Style 'PowerShell' -Theme enlighter
-                    } elseif ($Information.Source.DataCode) {
-                        New-HTMLCodeBlock -Code $Information.Source.DataCode -Style 'PowerShell' -Theme enlighter
+                    $ReportCode = if ($SourceCode) { $SourceCode } else { $Information.Source.DataCode }
+                    if ($ReportCode) {
+                        New-HTMLText -Text 'To repeat this check outside Testimo, set the target variables for your environment and run the following commands.' -FontSize 10pt
+                        New-HTMLCodeBlock -Code (Get-TestimoReportCode -Code $ReportCode) -Style 'PowerShell' -Theme enlighter
                     }
                     if ($WarningsAndErrors) {
                         New-HTMLSection -HeaderText 'Warnings & Errors' -HeaderBackGroundColor OrangePeel {
