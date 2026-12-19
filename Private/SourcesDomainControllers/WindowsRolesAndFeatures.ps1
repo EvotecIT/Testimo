@@ -7,6 +7,13 @@
         Data           = {
             Get-WindowsFeature -ComputerName $DomainController #| Where-Object { $_.'InstallState' -eq 'Installed' }
         }
+        Details        = [ordered] @{
+            Category    = 'Configuration'
+            Area        = 'WindowsConfiguration'
+            Description = 'Checks installed Windows roles and features on the domain controller.'
+            Importance  = 0
+            Resources   = @()
+        }
         ExpectedOutput = $true
     }
     Tests  = [ordered] @{

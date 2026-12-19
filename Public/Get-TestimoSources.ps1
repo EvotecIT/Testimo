@@ -39,6 +39,9 @@
     if (-not $Sources) {
         $Sources = $Script:TestimoConfiguration.ActiveDirectory.Keys
     }
+    if ($Enabled) {
+        $Sources = @($Sources | Where-Object { $Script:TestimoConfiguration.ActiveDirectory[$_].Enable -eq $true })
+    }
     if ($SourcesOnly) {
         return $Sources
     }
