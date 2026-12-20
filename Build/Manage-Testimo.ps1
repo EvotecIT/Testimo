@@ -46,29 +46,6 @@ Build-Module -ModuleName 'Testimo' -RunMode $RunMode -SkipInstall:$SkipInstall -
     New-ConfigurationModule -Type RequiredModule -Name 'ADEssentials' -MinimumVersion '1.0.7' -Guid '9fc9fd61-7f11-4f4b-a527-084086f1905f' -VersionSource PSGallery
     New-ConfigurationModule -Type ApprovedModule -Name 'Connectimo', 'PSUnifi', 'PSWebToolbox', 'PSMyPassword'
     #New-ConfigurationModule -Type ExternalModule -Name 'ActiveDirectory', 'GroupPolicy', 'ServerManager'
-    if ($RunMode -ne 'Manifest') {
-        # These inputs come from runtime configuration or caller-provided modules.
-        New-ConfigurationModuleSkip -ExternalCommandCallback @(
-            'Import-PrivateModule:Import-Module $Name'
-            'Import-PrivateModule:Get-Module $Name'
-            'Import-PrivateModule:Import-Module $Module'
-            'Add-TestimoSources:Content.Create'
-            'Add-TestimoSources:Script.Invoke'
-            'Invoke-Testimo:BaselineTests'
-            'Start-Testing:Execute'
-            'Start-Testing:& $CurrentSource[''Data'']'
-            'Test-StepOne:OverwriteName'
-            'Test-StepTwo:& $ExpectedValue[$i].Create'
-            'Test-StepTwo:DateConversion'
-            'Test-StepTwo:ScriptBlock'
-            'Start-TestimoReportSection:& $Information.DataDescription'
-            'Start-TestimoReportSection:& $Information.DataInformation'
-            'Start-TestimoReportSection:& $Information.DataHighlights'
-            'Start-TestimoReportSection:& $Information.Solution'
-            'Start-TestimoReportSection:& $TestResults[''Configuration''][''ResultConditions'']'
-        )
-    }
-
     New-ConfigurationModuleSkip -IgnoreFunctionName @(
         'ConvertTo-DSCObject'
         'Compare-TwoArrays'

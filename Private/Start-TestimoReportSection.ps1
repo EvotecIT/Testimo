@@ -100,7 +100,7 @@ function Start-TestimoReportSection {
                 }
                 New-HTMLContainer {
                     if ($Information.Source.Details) {
-                        if ($Information.DataDescription) {
+                        if ($Information.DataDescription -is [scriptblock]) {
                             & $Information.DataDescription
                         } elseif ($Information.Source.Details.Description) {
                             New-HTMLText -Text $Information.Source.Details.Description -FontSize 10pt
@@ -160,7 +160,9 @@ function Start-TestimoReportSection {
                         "If you have doubts, or don't understand some test please consider talking to senior admins for guidance. "
                     ) -FontWeight normal, bold, normal, bold, normal, bold, normal, bold, normal, normal, normal, normal
                     New-HTMLTable -DataTable $ResultsDisplay {
-                        & $TestResults['Configuration']['ResultConditions']
+                        if ($TestResults['Configuration']['ResultConditions'] -is [scriptblock]) {
+                            & $TestResults['Configuration']['ResultConditions']
+                        }
                     } -Filtering -PagingLength 10
                 }
             }
@@ -169,11 +171,11 @@ function Start-TestimoReportSection {
         if ($Data) {
             New-HTMLSection -HeaderText 'Data' {
                 New-HTMLContainer {
-                    if ($Information.DataInformation) {
+                    if ($Information.DataInformation -is [scriptblock]) {
                         & $Information.DataInformation
                     }
                     New-HTMLTable -DataTable $Data -Filtering {
-                        if ($Information.DataHighlights) {
+                        if ($Information.DataHighlights -is [scriptblock]) {
                             & $Information.DataHighlights
                         } else {
                             foreach ($Test in $Information.Tests.Values) {
@@ -191,7 +193,7 @@ function Start-TestimoReportSection {
                 }
             }
         }
-        if ($Information.Solution) {
+        if ($Information.Solution -is [scriptblock]) {
             if (($HideSteps.IsPresent -eq $false -and $FailedTestsSingular.Count -gt 0) -or $AlwaysShowSteps.IsPresent) {
                 New-HTMLSection -Name 'Solution' {
                     & $Information.Solution
