@@ -8,7 +8,7 @@
     Description          = 'Testimo is Powershell module that tests Active Directory against specific set of tests.'
     FunctionsToExport    = @('Compare-Testimo', 'Get-TestimoConfiguration', 'Get-TestimoSources', 'Import-PrivateModule', 'Invoke-Testimo')
     GUID                 = '0c1b99de-55ac-4410-8cb5-e689ff3be39b'
-    ModuleVersion        = '0.0.95'
+    ModuleVersion        = '0.0.96'
     PowerShellVersion    = '5.1'
     PrivateData          = @{
         PSData = @{
@@ -20,6 +20,10 @@
         }
     }
     RequiredModules      = @(@{
+            Guid            = 'ee272aa8-baaa-4edf-9f45-b6d6f7d844fe'
+            ModuleName      = 'PSSharedGoods'
+            ModuleVersion   = '0.0.313'
+        }, @{
             Guid            = '5df72a79-cdf6-4add-b38d-bcacf26fb7bc'
             ModuleName      = 'PSEventViewer'
             ModuleVersion   = '4.0.0'
@@ -39,10 +43,6 @@
             Guid            = '0b0ba5c5-ec85-4c2b-a718-874e55a8bc3f'
             ModuleName      = 'PSWriteColor'
             ModuleVersion   = '1.0.7'
-        }, @{
-            Guid            = 'ee272aa8-baaa-4edf-9f45-b6d6f7d844fe'
-            ModuleName      = 'PSSharedGoods'
-            ModuleVersion   = '0.0.313'
         })
     RootModule           = 'Testimo.psm1'
 }
