@@ -5,6 +5,7 @@
     Source = [ordered] @{
         Name           = 'TCP Ports are open/closed as required' # UDP Testing is unreliable for now
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             # Port 389, 636, 3268, 3269 are tested as LDAP Ports with proper LDAP
             $TcpPorts = @(53, 88, 135, 139, 389, 445, 464, 636, 3268, 3269, 9389)
             # $TcpPorts = @(25, 53, 88, 464, 5722, 9389)

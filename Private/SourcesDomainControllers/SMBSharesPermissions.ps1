@@ -5,6 +5,7 @@
     Source = @{
         Name           = 'Default SMB Shares Permissions'
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-ComputerSMBSharePermissions -ComputerName $DomainController -ShareName 'Netlogon', 'Sysvol' -Translated
         }
         Details        = [ordered] @{

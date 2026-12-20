@@ -5,6 +5,7 @@
     Source = @{
         Name           = 'Windows Remote Management'
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Test-WinRM -ComputerName $DomainController
         }
         Details        = [ordered] @{

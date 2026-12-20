@@ -5,6 +5,7 @@
     Source = [ordered] @{
         Name           = 'RDP Security'
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-ComputerRDP -ComputerName $DomainController -WarningAction SilentlyContinue
         }
         Details        = [ordered] @{

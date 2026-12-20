@@ -12,6 +12,7 @@ $SecurityPreAuth = @{
             Importance  = 10
             ActionType  = 1
             Description = 'Accounts that do not require Kerberos Pre-Authentication are vulnerable to AS-REP Roasting. An attacker can request a Ticket Granting Ticket (TGT) for these accounts and capture their encrypted password hash, which can then be cracked offline.'
+            Resources   = @()
             StatusTrue  = 0
             StatusFalse = 0
         }

@@ -5,6 +5,7 @@
     Source = @{
         Name           = 'Disk Free'
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-ComputerDiskLogical -ComputerName $DomainController -OnlyLocalDisk -WarningAction SilentlyContinue
         }
         Details        = [ordered] @{

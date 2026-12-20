@@ -5,6 +5,7 @@
     Source = @{
         Name           = "Get all network interfaces and firewall status"
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-ComputerNetwork -ComputerName $DomainController
         }
         Details        = [ordered] @{

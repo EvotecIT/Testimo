@@ -7,6 +7,7 @@ $RDPPorts = [ordered] @{
     Source = [ordered] @{
         Name           = 'RDP Port is open'
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Test-ComputerPort -ComputerName $DomainController -PortTCP 3389 -WarningAction SilentlyContinue
         }
         Details        = [ordered] @{

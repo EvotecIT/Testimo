@@ -133,26 +133,6 @@
 
         } elseif ($TemporaryBoundParameters.ContainsKey('ExpectedValue')) {
             $OutputValues = [System.Collections.Generic.List[Object]]::new()
-            # if ($null -eq $TestedValue -and $null -ne $ExpectedValue) {
-            #     # if testedvalue is null and expected value is not null that means there's no sense in testing things
-            #     # it should fail
-            #     $TestResult = for ($i = 0; $i -lt $ExpectedValue.Count; $i++) {
-            #         $false # return fail
-
-            #         # We need to add this to be able to convert values as below for output purposes only.
-            #         if ($ExpectedValue[$i] -is [string] -and $ExpectedValue[$i] -like '*Get-Date*') {
-            #             [scriptblock] $DateConversion = [scriptblock]::Create($ExpectedValue[$i])
-            #             $CompareValue = & $DateConversion
-            #         } else {
-            #             $CompareValue = $ExpectedValue[$I]
-            #         }
-            #         # gather comparevalue for display purposes
-            #         $OutputValues.Add($CompareValue)
-
-            #     }
-            #     $TextExpectedValue = $OutputValues -join ', '
-            #     $TextTestedValue = 'Null'
-            # } else {
             [Array] $TestResult = @(
                 if ($OperationType -eq 'notin') {
                     $ExpectedValue -notin $TestedValue
@@ -170,14 +150,9 @@
                 } else {
                     for ($i = 0; $i -lt $ExpectedValue.Count; $i++) {
 
-                        # this check is introduced to convert Get-Date in ExpectedValue to proper values
-                        # normally it wouldn't be nessecary but since we're exporting configuration to JSON
-                        # it would export currentdatetime to JSON and we don't want that.
-                        if ($ExpectedValue[$i] -is [string] -and $ExpectedValue[$i] -like '*Get-Date*') {
-                            [scriptblock] $DateConversion = [scriptblock]::Create($ExpectedValue[$i])
-                            $CompareValue = & $DateConversion
-                        } else {
-                            $CompareValue = $ExpectedValue[$I]
+                        $CompareValue = $ExpectedValue[$i]
+                        if ($CompareValue -is [string] -and $CompareValue -like '*Get-Date*') {
+                            $CompareValue = Resolve-TestimoRelativeDate -Expression $CompareValue
                         }
                         if ($TestedValue -is [System.Collections.ICollection] -or $TestedValue -is [Array]) {
                             $CompareObjects = Compare-Object -ReferenceObject $TestedValue -DifferenceObject $CompareValue -IncludeEqual

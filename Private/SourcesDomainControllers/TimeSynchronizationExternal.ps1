@@ -5,6 +5,7 @@
     Source             = @{
         Name           = "Time Synchronization External"
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-ComputerTime -TimeTarget $DomainController -WarningAction SilentlyContinue -TimeSource $TimeSource
         }
         Parameters     = @{

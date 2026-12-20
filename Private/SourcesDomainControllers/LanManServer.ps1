@@ -5,6 +5,7 @@
     Source = @{
         Name           = "Lan Man Server"
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             #Get-WinADLMSettings -DomainController $DomainController
             Get-PSRegistry -RegistryPath 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters' -ComputerName $DomainController
         }

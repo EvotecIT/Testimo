@@ -5,6 +5,7 @@
     Source = @{
         Name           = 'Operating System'
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-ComputerOperatingSystem -ComputerName $DomainController -WarningAction SilentlyContinue
         }
         Details        = [ordered] @{

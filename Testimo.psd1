@@ -34,7 +34,7 @@
         }, @{
             Guid            = '9fc9fd61-7f11-4f4b-a527-084086f1905f'
             ModuleName      = 'ADEssentials'
-            ModuleVersion   = '1.0.7'
+            ModuleVersion   = '1.0.8'
         }, @{
             Guid            = '0b0ba5c5-ec85-4c2b-a718-874e55a8bc3f'
             ModuleName      = 'PSWriteColor'
