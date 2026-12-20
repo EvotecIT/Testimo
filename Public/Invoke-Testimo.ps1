@@ -180,7 +180,8 @@ function Invoke-Testimo {
     $Script:TestimoConfiguration.Inclusions.DomainControllers = $IncludeDomainControllers
 
     if (-not $Sources -and -not ($IncludeTags -or $ExcludeTags)) {
-        $Sources = $Script:DefaultSources
+        # The cached defaults reset later runs. This run uses the imported overrides.
+        $Sources = Get-TestimoSources -Enabled -SourcesOnly
     }
     Set-TestsStatus -Sources $Sources -ExcludeSources $ExcludeSources -IncludeTags $IncludeTags -ExcludeTags $ExcludeTags
 
