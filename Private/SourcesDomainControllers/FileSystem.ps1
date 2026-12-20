@@ -5,6 +5,7 @@
     Source = @{
         Name           = "FileSystem"
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-PSRegistry -RegistryPath 'HKLM\SYSTEM\CurrentControlSet\Control\FileSystem' -ComputerName $DomainController
         }
         Details        = [ordered] @{

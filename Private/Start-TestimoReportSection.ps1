@@ -90,7 +90,7 @@ function Start-TestimoReportSection {
                     $ReportCode = if ($SourceCode) { $SourceCode } else { $Information.Source.DataCode }
                     if ($ReportCode) {
                         New-HTMLText -Text 'To repeat this check outside Testimo, set the target variables for your environment and run the following commands.' -FontSize 10pt
-                        New-HTMLCodeBlock -Code (Get-TestimoReportCode -Code $ReportCode) -Style 'PowerShell' -Theme enlighter
+                        New-HTMLCodeBlock -Code ([string] $ReportCode) -Style 'PowerShell' -Theme enlighter
                     }
                     if ($WarningsAndErrors) {
                         New-HTMLSection -HeaderText 'Warnings & Errors' -HeaderBackGroundColor OrangePeel {

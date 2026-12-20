@@ -5,6 +5,7 @@
     Source = @{
         Name           = 'SMB Protocols'
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-ComputerSMB -ComputerName $DomainController
         }
         Details        = [ordered] @{

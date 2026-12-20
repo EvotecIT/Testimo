@@ -1,22 +1,34 @@
-BeforeAll {
-    . "$PSScriptRoot/../Private/Get-TestimoReportCode.ps1"
-    Mock Get-Module {
-        [pscustomobject]@{ ExportedCommands = @{ 'Get-PSRegistry' = $true } }
-    } -ParameterFilter { $Name -eq 'PSSharedGoods' }
-}
-
-Describe 'Commands copied from Testimo reports' {
-    It 'shows the prerequisite and imports it before a registry check' {
-        $Example = 'Get-PSRegistry -ComputerName $DomainController'
-        $Code = Get-TestimoReportCode -Code $Example
-        $Lines = $Code -split '\r?\n'
-        $Lines | Should -Contain '# Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser'
-        $Lines[2] | Should -Be 'Import-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -ErrorAction Stop'
-        $Lines[-1] | Should -Be $Example
+Describe 'Standalone rule examples' {
+    BeforeAll {
+        Import-Module "$PSScriptRoot/../Testimo.psm1" -Force
+        $Rules = Get-TestimoSources -Advanced
     }
 
-    It 'leaves unrelated commands and strings unchanged' {
-        $Example = 'Write-Output "Get-PSRegistry" # Get-PSRegistry'
-        Get-TestimoReportCode -Code $Example | Should -BeExactly $Example
+    It 'shows the prerequisite before the registry check without installing anything' {
+        $Check = ($Rules | Where-Object Source -EQ DCNTDSParameters).Advanced.Source.Data
+        $Lines = $Check.ToString().Trim() -split '\r?\n'
+        $Lines[0] | Should -Be '# Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser'
+        $Lines[1].Trim() | Should -BeLike 'Get-PSRegistry *'
+    }
+
+    It 'keeps installation commands out of executable checks' {
+        foreach ($Rule in $Rules) {
+            $Rule.Advanced.Source.Data.ToString() | Should -Not -Match '(?im)^\s*Install-Module\b' -Because $Rule.Source
+        }
+    }
+
+    It 'includes the setup step and correct parameter in the baseline example' {
+        . "$PSScriptRoot/../Private/Add-TestimoBaselines.ps1"
+        function Out-Informative {}
+        $script:TestimoConfiguration = @{}
+        Add-TestimoBaselines -BaseLineObjects @{ Scope = 'Demo'; Name = 'Sample' }
+        $Example = $script:TestimoConfiguration.Demo.Sample.Source.DataCode
+        $Example | Should -Match '^# Install-Module -Name PSSharedGoods'
+        $Example | Should -Match '-ObjectsName '
+    }
+
+    It 'leaves unrelated examples alone' {
+        $Check = ($Rules | Where-Object Source -EQ DCDNSNameServers).Advanced.Source.Data
+        $Check.ToString() | Should -Not -Match 'Install-Module'
     }
 }

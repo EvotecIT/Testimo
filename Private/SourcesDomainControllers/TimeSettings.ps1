@@ -5,6 +5,7 @@
     Source = @{
         Name           = "Time Settings"
         Data           = {
+            # Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
             Get-TimeSettings -ComputerName $DomainController -Domain $Domain
         }
         Details        = [ordered] @{

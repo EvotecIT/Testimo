@@ -58,7 +58,12 @@
             Scope          = $Source.Scope
             Source         = @{
                 Name           = $Source.DisplayName
-                DataCode       = 'Compare-MultipleObjects -FlattenObject -Objects $Source.BaseLineSource, $Source.BaseLineTarget -CompareNames "Source", "Target" -ExcludeProperty "*@odata*" -SkipProperties'
+                DataCode       = @'
+# Install-Module -Name PSSharedGoods -MinimumVersion 0.0.313 -Scope CurrentUser
+$Exclude = @('id', '*@odata*', '#microsoft.graph*', 'ResourceID', 'Credential', 'ResourceName')
+if ($Source.ExcludeProperty) { $Exclude += $Source.ExcludeProperty }
+Compare-MultipleObjects -FlattenObject -Objects $Source.BaseLineSource, $Source.BaseLineTarget -ObjectsName 'Source', 'Target' -ExcludeProperty $Exclude -SkipProperties -AllProperties
+'@
                 DataOutput     = $DataOutput
                 Details        = [ordered] @{
                     Area        = ''
